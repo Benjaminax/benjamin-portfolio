@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Download, MapPin } from 'lucide-react';
 import resumePdf from './assets/Benjamin_Acheampong_SWE_Resume.pdf';
+
+const getExperienceAnchorId = (company: string) =>
+  `experience-${company.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
 interface ExperienceProps {
   detailed?: boolean;
@@ -69,6 +72,16 @@ const EXPERIENCE_BACKGROUND = [
 
 export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavigate }) => {
   const experienceStory = [...EXPERIENCES].reverse();
+
+  useEffect(() => {
+    if (!detailed) return;
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const el = document.getElementById(hash);
+    if (el) {
+      el.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+  }, [detailed]);
 
   return (
     <div className="bg-[#141516] overflow-clip">
@@ -138,11 +151,12 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavi
             {experienceStory.map((exp, index) => (
               <motion.article
                 key={exp.company}
+                id={getExperienceAnchorId(exp.company)}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04] sm:p-7"
+                className="scroll-mt-28 rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04] sm:p-7"
               >
                 <div className="mb-5 flex flex-col gap-3 border-b border-white/10 pb-5 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
                   <div>
@@ -175,15 +189,17 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavi
           </>
         ) : (
           <div className="border-t border-white/10">
-            {EXPERIENCES.map((exp, index) => (
-              <motion.a
-                key={exp.company}
-                href="/experience"
-                onClick={(event) => {
-                  if (!onNavigate) return;
-                  event.preventDefault();
-                  onNavigate('/experience', 'Experience');
-                }}
+            {EXPERIENCES.map((exp, index) => {
+              const targetHref = `/experience#${getExperienceAnchorId(exp.company)}`;
+              return (
+                <motion.a
+                  key={exp.company}
+                  href={targetHref}
+                  onClick={(event) => {
+                    if (!onNavigate) return;
+                    event.preventDefault();
+                    onNavigate(targetHref, exp.company);
+                  }}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.05 }}
@@ -204,7 +220,8 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavi
                   {exp.location}
                 </p>
               </motion.a>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

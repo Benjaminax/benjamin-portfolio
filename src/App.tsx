@@ -17,7 +17,7 @@ import { RoutePage, type SitePage } from './components/RoutePage';
 import { getProjectBySlug, getProjectPath } from './components/projectData';
 
 const pageFromPath = (pathname: string): SitePage => {
-  const path = pathname.replace(/\/+$/, '') || '/';
+  const path = pathname.split('#')[0].replace(/\/+$/, '') || '/';
   if (path === '/work') return 'work';
   if (path.startsWith('/work/')) {
     const slug = path.slice('/work/'.length);
@@ -77,11 +77,23 @@ export function App() {
       }, NAVIGATION_HOLD_DURATION);
 
       if (href.startsWith('/')) {
+        const [rawPath, hash] = href.split('#');
         window.history.pushState({}, '', href);
-        setPage(pageFromPath(href));
-        const path = href.replace(/\/+$/, '');
+        setPage(pageFromPath(rawPath));
+        const path = rawPath.replace(/\/+$/, '');
         setProjectSlug(path.startsWith('/work/') ? path.slice('/work/'.length) : '');
-        window.scrollTo({ top: 0, behavior: 'auto' });
+        if (hash) {
+          requestAnimationFrame(() => {
+            const el = document.getElementById(hash);
+            if (el) {
+              el.scrollIntoView({ behavior: 'auto', block: 'start' });
+            } else {
+              window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
         return;
       }
 
