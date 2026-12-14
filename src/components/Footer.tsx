@@ -57,7 +57,7 @@ export const Footer: React.FC<FooterProps> = ({
               initial={animateHeadingOnScroll ? { y: -96, opacity: 0 } : false}
               whileInView={animateHeadingOnScroll ? { y: 0, opacity: 1 } : undefined}
               transition={animateHeadingOnScroll ? { duration: 0.8, ease: [0.22, 1, 0.36, 1] } : undefined}
-              viewport={animateHeadingOnScroll ? { once: true, amount: 0.3 } : undefined}
+              viewport={animateHeadingOnScroll ? { once: true, amount: 0.05 } : undefined}
               style={{
                 fontFamily:
                   "'Neue Helvetica Georgian 55 Roman', 'Neue Helvetica Georgian', 'Helvetica Neue', Helvetica, 'Plus Jakarta Sans', Arial, sans-serif",

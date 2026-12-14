@@ -113,15 +113,19 @@ export const Projects: React.FC<ProjectsProps> = ({
         );
       edgePath.setAttribute('d', fillPath);
       edgeShadowPath.setAttribute('d', curvePath);
-      transition.style.transform = `translateY(${progress * EDGE_HEIGHT}px)`;
+      transition.style.transform = `translate3d(0, ${progress * EDGE_HEIGHT}px, 0)`;
 
       if (experienceSectionRef.current) {
-        experienceSectionRef.current.style.transform = `translateY(${progress * EXPERIENCE_REVEAL_DISTANCE}px)`;
+        experienceSectionRef.current.style.transform = `translate3d(0, ${progress * EXPERIENCE_REVEAL_DISTANCE}px, 0)`;
       }
     };
     const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updateTransition);
     };
+
+    const expEl = experienceSectionRef.current;
+    transition.style.willChange = 'transform';
+    if (expEl) expEl.style.willChange = 'transform';
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
@@ -132,8 +136,10 @@ export const Projects: React.FC<ProjectsProps> = ({
       window.removeEventListener('resize', scheduleUpdate);
       if (frame) window.cancelAnimationFrame(frame);
       transition.style.transform = '';
-      if (experienceSectionRef.current) {
-        experienceSectionRef.current.style.transform = '';
+      transition.style.willChange = '';
+      if (expEl) {
+        expEl.style.transform = '';
+        expEl.style.willChange = '';
       }
     };
   }, []);

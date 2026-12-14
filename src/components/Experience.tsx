@@ -138,10 +138,10 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavi
             {experienceStory.map((exp, index) => (
               <motion.article
                 key={exp.company}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.4, delay: index * 0.04 }}
                 className="rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition-colors hover:border-white/20 hover:bg-white/[0.04] sm:p-7"
               >
                 <div className="mb-5 flex flex-col gap-3 border-b border-white/10 pb-5 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
@@ -184,10 +184,10 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavi
                   event.preventDefault();
                   onNavigate('/experience', 'Experience');
                 }}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
+                viewport={{ once: true, amount: 0.05 }}
+                transition={{ duration: 0.4, delay: index * 0.04 }}
                 className="group flex flex-col gap-2 border-b border-white/10 py-5 transition-colors hover:border-white/25 sm:flex-row sm:items-center sm:justify-between sm:py-6 cursor-pointer"
               >
                 <div className="flex items-center gap-3">
