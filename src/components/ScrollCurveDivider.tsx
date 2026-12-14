@@ -55,12 +55,14 @@ export const ScrollCurveDivider: React.FC<ScrollCurveDividerProps> = ({
       );
       fillPath.setAttribute('d', fillPathData);
       edgePath.setAttribute('d', curvePath);
-      transition.style.transform = `translateY(${progress * EDGE_HEIGHT}px)`;
+      transition.style.transform = `translate3d(0, ${progress * EDGE_HEIGHT}px, 0)`;
       container.style.setProperty('--scroll-curve-reveal', `${progress * REVEAL_DISTANCE}px`);
     };
     const scheduleUpdate = () => {
       if (!frame) frame = window.requestAnimationFrame(updateTransition);
     };
+
+    transition.style.willChange = 'transform';
 
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
@@ -71,6 +73,7 @@ export const ScrollCurveDivider: React.FC<ScrollCurveDividerProps> = ({
       window.removeEventListener('resize', scheduleUpdate);
       if (frame) window.cancelAnimationFrame(frame);
       transition.style.transform = '';
+      transition.style.willChange = '';
       container.style.removeProperty('--scroll-curve-reveal');
     };
   }, []);
@@ -94,10 +97,10 @@ export const ScrollCurveDivider: React.FC<ScrollCurveDividerProps> = ({
           <filter id={filterId} x="-10%" y="-100%" width="120%" height="400%" colorInterpolationFilters="sRGB">
             <feDropShadow
               dx="0"
-              dy="18"
-              stdDeviation="14"
+              dy="22"
+              stdDeviation="18"
               floodColor={sameDarkFill ? '#ffffff' : '#000000'}
-              floodOpacity={sameDarkFill ? '0.16' : '0.24'}
+              floodOpacity={sameDarkFill ? '0.2' : '0.45'}
             />
           </filter>
         </defs>

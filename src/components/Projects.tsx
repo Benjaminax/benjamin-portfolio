@@ -195,10 +195,10 @@ export const Projects: React.FC<ProjectsProps> = ({
             >
               <feDropShadow
                 dx="0"
-                dy="18"
-                stdDeviation="14"
+                dy="24"
+                stdDeviation="22"
                 floodColor="#000000"
-                floodOpacity="0.8"
+                floodOpacity="0.9"
               />
             </filter>
           </defs>
