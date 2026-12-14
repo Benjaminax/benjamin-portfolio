@@ -90,14 +90,14 @@ export const NavOverlay: React.FC<NavOverlayProps> = ({ isOpen, onClose, onNavig
 
           {/* side drawer container — 100% width on mobile, panelW on desktop */}
           <motion.div
-            className="nav-overlay-content overscroll-contain fixed top-0 right-0 h-screen bg-[#1c1d20] z-[70] flex flex-col px-8 sm:px-12 py-8 sm:py-10"
-            style={{ width: panelW }}
+            className="nav-overlay-content overscroll-contain overflow-y-auto fixed top-0 right-0 bg-[#1c1d20] z-[70] flex flex-col px-8 sm:px-12 pt-8 sm:pt-10 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:pb-10"
+            style={{ width: panelW, height: '100dvh' }}
             initial={{ x: '100%', clipPath: clippedPath }}
             animate={{ x: '0%',   clipPath: straightPath }}
             exit={{    x: '100%', clipPath: clippedPath  }}
             transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
           >
-            <div className="mb-8 mt-2">
+            <div className="mb-5 sm:mb-8 mt-2">
               <p className="text-white/40 text-[11px] tracking-[0.22em] uppercase mb-3" style={FONT}>
                 Navigation
               </p>
@@ -105,7 +105,7 @@ export const NavOverlay: React.FC<NavOverlayProps> = ({ isOpen, onClose, onNavig
             </div>
 
             {/* main links */}
-            <nav className="flex-1 flex flex-col justify-center gap-1 -mt-6">
+            <nav className="flex-1 flex flex-col justify-center gap-1 sm:-mt-6">
               {NAV_LINKS.map((link, i) => (
                 <motion.a
                   key={link.label}
