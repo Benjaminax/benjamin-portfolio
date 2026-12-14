@@ -46,6 +46,8 @@ export const ProjectThumbnail: React.FC<ProjectThumbnailProps> = ({
       <img
         src={image}
         alt={`${title} project preview`}
+        loading="eager"
+        decoding="sync"
         className="absolute inset-0 h-full w-full object-cover"
       />
       {video && (

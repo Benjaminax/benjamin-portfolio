@@ -79,6 +79,16 @@ export const Projects: React.FC<ProjectsProps> = ({
     setModal((prev) => ({ ...prev, active: false }));
   };
 
+  // Preload and decode featured project images immediately so fast scrolling never flickers
+  useEffect(() => {
+    featuredProjects.forEach((project) => {
+      if (!project.image) return;
+      const img = new Image();
+      img.src = project.image;
+      void img.decode?.().catch(() => {});
+    });
+  }, []);
+
   useEffect(() => {
     const transition = transitionRef.current;
     const edgePath = edgePathRef.current;
@@ -334,6 +344,8 @@ export const Projects: React.FC<ProjectsProps> = ({
                   <img
                     src={project.image}
                     alt=""
+                    loading="eager"
+                    decoding="sync"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                   <video

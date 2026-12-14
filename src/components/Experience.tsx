@@ -175,8 +175,8 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavi
           </>
         ) : (
           <div className="border-t border-white/10">
-            {EXPERIENCES.map((exp, index) => (
-              <motion.a
+            {EXPERIENCES.map((exp) => (
+              <a
                 key={exp.company}
                 href="/experience"
                 onClick={(event) => {
@@ -184,10 +184,6 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavi
                   event.preventDefault();
                   onNavigate('/experience', 'Experience');
                 }}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.4, delay: index * 0.04 }}
                 className="group flex flex-col gap-2 border-b border-white/10 py-5 transition-colors hover:border-white/25 sm:flex-row sm:items-center sm:justify-between sm:py-6 cursor-pointer"
               >
                 <div className="flex items-center gap-3">
@@ -203,7 +199,7 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavi
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-[#a374ff]" aria-hidden="true" />
                   {exp.location}
                 </p>
-              </motion.a>
+              </a>
             ))}
           </div>
         )}
