@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Download, MapPin } from 'lucide-react';
+import { ArrowUpRight, Download, MapPin } from 'lucide-react';
 import resumePdf from './assets/Benjamin_Acheampong_SWE_Resume.pdf';
 
 interface ExperienceProps {
   detailed?: boolean;
+  onNavigate?: (href: string, label: string) => void;
 }
 
 interface ExperienceItem {
@@ -28,15 +29,14 @@ const EXPERIENCES: ExperienceItem[] = [
     ],
   },
   {
-    company: 'Union Systems Global',
-    location: 'Remote (Accra, Ghana)',
-    role: 'Software Engineering Intern',
-    dates: 'June 2025 – August 2025',
+    company: 'Naqvid Ltd',
+    location: 'Remote (Texas, USA)',
+    role: 'Software Developer Intern',
+    dates: 'July 2026 – August 2026',
     highlights: [
-      'Developed and maintained backend functionality for the X.100 Core Banking platform using Java and Spring Boot.',
-      'Contributed to REST API development supporting financial services and mobile money integrations.',
-      'Investigated and resolved software defects, including ISO-related issues, to improve system reliability.',
-      'Supported testing, debugging, and software quality improvements in a core banking environment.',
+      'Built a RAG chatbot for a Ghana Stock Exchange trading platform using OpenAI embeddings, PostgreSQL/pgvector, and semantic search, indexing 1,800+ documents with metadata filtering and top-k retrieval for context-aware responses.',
+      'Translated Ghana CSD and ISO compliance requirements into backend validation rules covering 20+ trading and settlement scenarios, integrating regulatory checks directly into product workflows.',
+      'Developed AI-powered fintech features with a distributed engineering team using Python, REST APIs, Git, and code reviews, contributing across implementation, testing, and technical documentation.',
     ],
   },
   {
@@ -56,7 +56,7 @@ const EXPERIENCE_BACKGROUND = [
   'I’m Benjamin, a developer from Ghana. I didn’t start with a clear roadmap or knowing exactly where I was going. I started with curiosity, a laptop, and a lot of things I didn’t know how to build.',
   'There were times I doubted myself. I would see what other developers were creating and wonder if I was good enough to do the same. Some problems felt too difficult, and some technologies took me much longer to understand than I wanted. But I kept building.',
   'I started with games and small applications, learning mostly by trying, failing, and trying again. Eventually, that persistence led me to opportunities where I could learn from real projects and real people.',
-  'At Union Systems Global, I learned how important reliability, accuracy, and security are in financial technology. Working on the X.100 Core Banking platform with Java and Spring Boot taught me how backend systems and REST APIs support real financial transactions and mobile money integrations where every detail matters.',
+  'At Naqvid, I learned how important accuracy and context are. Building a RAG system around thousands of Ghana Stock Exchange documents taught me that working with AI is not simply about getting an answer. It is about making sure the answer is grounded in the right information.',
   'At 11TechWeave, I learned to think beyond the code. Building interfaces with React and TypeScript showed me how much thought goes into making something feel simple and natural. I began to understand that good software is not only functional. It should also be easy for people to use.',
   'At Voltix, I stepped further outside engineering and worked with design and user experience. That taught me to look at technology from the perspective of the person using it, not just the person building it.',
   'Each experience changed the way I think. I became more patient with difficult problems, more comfortable with uncertainty, and more willing to learn what I don’t know.',
@@ -67,7 +67,7 @@ const EXPERIENCE_BACKGROUND = [
   'But I’m still building.',
 ];
 
-export const Experience: React.FC<ExperienceProps> = ({ detailed = false }) => {
+export const Experience: React.FC<ExperienceProps> = ({ detailed = false, onNavigate }) => {
   const experienceStory = [...EXPERIENCES].reverse();
 
   return (
@@ -176,22 +176,34 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false }) => {
         ) : (
           <div className="border-t border-white/10">
             {EXPERIENCES.map((exp, index) => (
-              <motion.div
+              <motion.a
                 key={exp.company}
+                href="/experience"
+                onClick={(event) => {
+                  if (!onNavigate) return;
+                  event.preventDefault();
+                  onNavigate('/experience', 'Experience');
+                }}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="flex flex-col gap-2 border-b border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between sm:py-6"
+                className="group flex flex-col gap-2 border-b border-white/10 py-5 transition-colors hover:border-white/25 sm:flex-row sm:items-center sm:justify-between sm:py-6 cursor-pointer"
               >
-                <h3 className="text-lg font-normal tracking-tight text-[#f4f4f5] sm:text-xl">
-                  {exp.company}
-                </h3>
+                <div className="flex items-center gap-3">
+                  <h3 className="text-lg font-normal tracking-tight text-[#f4f4f5] transition-colors group-hover:text-white sm:text-xl">
+                    {exp.company}
+                  </h3>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-white/35 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#a374ff]"
+                    aria-hidden="true"
+                  />
+                </div>
                 <p className="inline-flex items-center gap-2 text-sm text-gray-400">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-[#a374ff]" aria-hidden="true" />
                   {exp.location}
                 </p>
-              </motion.div>
+              </motion.a>
             ))}
           </div>
         )}

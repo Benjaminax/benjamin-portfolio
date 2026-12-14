@@ -198,7 +198,7 @@ export function App() {
               />
             </div>
             <div ref={experienceSectionRef} className="relative z-0 -mt-[360px] bg-[#141516]">
-              <Experience />
+              <Experience onNavigate={handleNavigate} />
               <Footer />
             </div>
           </main>
