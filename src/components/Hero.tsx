@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Globe3D } from './Globe3D';
+import heroTower from './assets/hero-tower.png';
 
 interface HeroProps {
   isSplashDone?: boolean;
@@ -108,7 +109,24 @@ export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
 
   return (
     <section className="relative h-[115dvh] min-h-[760px] md:h-screen md:min-h-[760px] lg:min-h-[640px] w-full overflow-hidden bg-[#999d9e] select-none">
-      <div className="relative h-screen min-h-[620px] md:h-full w-full flex flex-col justify-between">
+      {/* ── Background tower image on gray backdrop, behind text & marquee ── */}
+      <motion.div
+        initial={{ y: 40, opacity: 0 }}
+        animate={isSplashDone ? { y: 0, opacity: 1 } : { y: 40, opacity: 0 }}
+        transition={{ duration: 0.9, ease: heroEase, delay: 0.2 }}
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[90%] sm:h-[92%] md:h-[94%] items-end justify-center"
+        aria-hidden="true"
+      >
+        <img
+          src={heroTower}
+          alt=""
+          loading="eager"
+          decoding="sync"
+          className="h-full w-auto max-w-none object-contain object-bottom select-none"
+        />
+      </motion.div>
+
+      <div className="relative z-20 h-screen min-h-[620px] md:h-full w-full flex flex-col justify-between">
 
       {/* ── Clock — large desktop only ───────────────────────────── */}
       <div className="hidden xl:block absolute left-14 top-32 z-30 pointer-events-auto">
