@@ -114,7 +114,7 @@ export const NavOverlay: React.FC<NavOverlayProps> = ({ isOpen, onClose, onNavig
                     event.preventDefault();
                     onNavigate(link.href, link.label);
                   }}
-                  className="group flex items-center gap-4 text-white py-1.5 hover:opacity-70 transition-opacity"
+                  className="group flex items-center gap-4 text-white py-1.5 will-change-transform"
                   style={{ ...FONT, fontSize: 'clamp(2.6rem, 6.5vw, 5rem)', fontWeight: 300, lineHeight: 1.1 }}
                   initial={{ x: 60, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
@@ -123,7 +123,7 @@ export const NavOverlay: React.FC<NavOverlayProps> = ({ isOpen, onClose, onNavig
                   whileHover={canHover ? { x: 10 } : undefined}
                 >
                   <span className="w-2.5 h-2.5 rounded-full bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 shrink-0" />
-                  {link.label}
+                  <span className="transition-opacity duration-200 group-hover:opacity-70">{link.label}</span>
                 </motion.a>
               ))}
             </nav>

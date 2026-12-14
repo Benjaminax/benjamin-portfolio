@@ -73,7 +73,7 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false }) => {
   return (
     <div className="bg-[#141516] overflow-clip">
       <section id="experience" className="py-16 sm:py-24 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-        <div className={`mb-10 flex flex-col gap-5 sm:mb-14 ${detailed ? 'sm:flex-row sm:items-end sm:justify-between' : ''}`}>
+        <div className="mb-10 flex flex-col gap-5 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="text-[11px] uppercase tracking-[0.22em] text-gray-400 mb-3 block font-medium">
               {detailed ? 'The journey so far' : 'Career Timeline'}
@@ -88,8 +88,17 @@ export const Experience: React.FC<ExperienceProps> = ({ detailed = false }) => {
               {detailed ? 'Experience' : 'Experience & Background'}
             </h2>
           </div>
-          {detailed && (
+          {detailed ? (
             <p className="text-sm text-white/45">{String(EXPERIENCES.length).padStart(2, '0')} roles</p>
+          ) : (
+            <a
+              href={resumePdf}
+              download="Benjamin_Acheampong_SWE_Resume.pdf"
+              className="inline-flex w-fit items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm text-white/80 transition-colors hover:border-white/50 hover:text-white"
+            >
+              Download résumé
+              <Download className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+            </a>
           )}
         </div>
 

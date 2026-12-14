@@ -44,8 +44,8 @@ const slideUp = {
     opacity: 1,
   },
   exit: {
-    top: '-150dvh',
-    transition: { duration: 1.15, ease: [0.76, 0, 0.24, 1] as const, delay: 0.2 },
+    top: '-105lvh',
+    transition: { duration: 1.0, ease: [0.76, 0, 0.24, 1] as const, delay: 0.2 },
   },
 };
 
@@ -55,7 +55,7 @@ const transitionSlide = {
     opacity: 1,
   },
   enter: {
-    top: ['100dvh', '0dvh', '0dvh', '-150dvh'],
+    top: ['100dvh', '0dvh', '0dvh', '-105lvh'],
     transition: {
       duration: NAVIGATION_TRANSITION_DURATION / 1000,
       times: [0, NAVIGATION_COVER_PROGRESS, NAVIGATION_HOLD_PROGRESS, 1],
@@ -63,8 +63,8 @@ const transitionSlide = {
     },
   },
   exit: {
-    top: '-150dvh',
-    transition: { duration: 1.15, ease: [0.76, 0, 0.24, 1] as const, delay: 0.2 },
+    top: '-105lvh',
+    transition: { duration: 1.0, ease: [0.76, 0, 0.24, 1] as const, delay: 0.2 },
   },
 };
 
@@ -142,7 +142,7 @@ export const Preloader: React.FC<PreloaderProps> = ({
     },
     exit: {
       d: targetPath,
-      transition: { duration: 1.05, ease: [0.76, 0, 0.24, 1] as const, delay: 0.3 },
+      transition: { duration: 0.95, ease: [0.76, 0, 0.24, 1] as const, delay: 0.2 },
     },
   };
 
