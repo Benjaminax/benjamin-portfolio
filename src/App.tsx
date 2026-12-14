@@ -144,6 +144,19 @@ export function App() {
 
   return (
     <div className="relative min-h-screen bg-[#141516] text-[#f4f4f5] selection:bg-white selection:text-black font-neue-helvetica">
+      {/* full-viewport backdrop during splash & route transitions (covers mobile bottom strip) */}
+      <AnimatePresence>
+        {(isLoading || isPageCovered) && (
+          <motion.div
+            key="splash-backdrop"
+            className="fixed inset-0 z-[98] bg-[#141516] pointer-events-none"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.45, delay: 0.2 } }}
+          />
+        )}
+      </AnimatePresence>
+
       {/* intro preloader */}
       <AnimatePresence mode="wait">
         {isLoading ? (
