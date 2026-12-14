@@ -1,5 +1,4 @@
 import React, { useRef, useEffect, useState } from 'react';
-import gsap from 'gsap';
 import { motion } from 'framer-motion';
 import { Globe3D } from './Globe3D';
 
@@ -39,18 +38,35 @@ export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
   // Marquee
   useEffect(() => {
     let xPercent = 0;
-    const baseSpeed = 0.016;
+    const baseSpeed = 0.022;
     let direction = -1;
     let scrollBoost = 0;
+    let currentVelocity = -baseSpeed;
+    let lastTime = performance.now();
     let rafId: number;
 
-    const animate = () => {
-      scrollBoost *= 0.91;
+    textsRef.current.forEach((el) => {
+      if (el) el.style.willChange = 'transform';
+    });
+
+    const animate = (now: number) => {
+      const dt = Math.min((now - lastTime) / 16.667, 3);
+      lastTime = now;
+
+      scrollBoost *= Math.pow(0.93, dt);
       if (scrollBoost < 0.0005) scrollBoost = 0;
-      xPercent += direction * (baseSpeed + scrollBoost);
+
+      const targetVelocity = direction * (baseSpeed + scrollBoost);
+      currentVelocity += (targetVelocity - currentVelocity) * Math.min(0.18 * dt, 1);
+      xPercent += currentVelocity * dt;
+
       if (xPercent <= -100) xPercent += 100;
       else if (xPercent >= 0) xPercent -= 100;
-      textsRef.current.forEach((el) => { if (el) gsap.set(el, { xPercent }); });
+
+      const transform = `translate3d(${xPercent}%, 0, 0)`;
+      textsRef.current.forEach((el) => {
+        if (el) el.style.transform = transform;
+      });
       rafId = requestAnimationFrame(animate);
     };
     rafId = requestAnimationFrame(animate);
@@ -63,7 +79,7 @@ export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
       if (Math.abs(delta) < 0.5) return;
       if (delta < 0 && (sy ?? window.scrollY) <= 0) return;
       direction = delta > 0 ? 1 : -1;
-      scrollBoost = Math.min(scrollBoost + Math.min(Math.abs(delta) * 0.0012, 0.30), 0.35);
+      scrollBoost = Math.min(scrollBoost + Math.min(Math.abs(delta) * 0.003, 0.45), 0.65);
     };
 
     const onScroll = () => {
