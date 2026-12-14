@@ -39,7 +39,7 @@ export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
   // Marquee
   useEffect(() => {
     let xPercent = 0;
-    const baseSpeed = 0.022;
+    const baseSpeed = 0.016;
     let direction = -1;
     let scrollBoost = 0;
     let currentVelocity = -baseSpeed;
@@ -54,11 +54,11 @@ export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
       const dt = Math.min((now - lastTime) / 16.667, 3);
       lastTime = now;
 
-      scrollBoost *= Math.pow(0.93, dt);
-      if (scrollBoost < 0.0005) scrollBoost = 0;
+      scrollBoost *= Math.pow(0.92, dt);
+      if (scrollBoost < 0.0003) scrollBoost = 0;
 
       const targetVelocity = direction * (baseSpeed + scrollBoost);
-      currentVelocity += (targetVelocity - currentVelocity) * Math.min(0.18 * dt, 1);
+      currentVelocity += (targetVelocity - currentVelocity) * Math.min(0.1 * dt, 1);
       xPercent += currentVelocity * dt;
 
       if (xPercent <= -100) xPercent += 100;
@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
       if (Math.abs(delta) < 0.5) return;
       if (delta < 0 && (sy ?? window.scrollY) <= 0) return;
       direction = delta > 0 ? 1 : -1;
-      scrollBoost = Math.min(scrollBoost + Math.min(Math.abs(delta) * 0.003, 0.45), 0.65);
+      scrollBoost = Math.min(scrollBoost + Math.min(Math.abs(delta) * 0.0005, 0.06), 0.12);
     };
 
     const onScroll = () => {
