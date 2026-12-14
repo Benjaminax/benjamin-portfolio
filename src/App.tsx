@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   NAVIGATION_COVER_DURATION,
+  NAVIGATION_HOLD_DURATION,
   Preloader,
 } from './components/Preloader';
 import { Navbar } from './components/Navbar';
@@ -44,8 +45,10 @@ export function App() {
   });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [navigation, setNavigation] = useState<{ key: number; label: string } | null>(null);
+  const [isPageCovered, setIsPageCovered] = useState(false);
   const navigationKey = useRef(0);
   const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const revealTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const experienceSectionRef = useRef<HTMLDivElement>(null);
 
   // intro splash screen timing
@@ -62,11 +65,18 @@ export function App() {
   const handleNavigate = useCallback((href: string, label: string) => {
     setIsMenuOpen(false);
     if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    if (revealTimer.current) clearTimeout(revealTimer.current);
+    setIsPageCovered(false);
 
     navigationKey.current += 1;
     setNavigation({ key: navigationKey.current, label });
 
     navigationTimer.current = setTimeout(() => {
+      setIsPageCovered(true);
+      revealTimer.current = setTimeout(() => {
+        setIsPageCovered(false);
+      }, NAVIGATION_HOLD_DURATION);
+
       if (href.startsWith('/')) {
         window.history.pushState({}, '', href);
         setPage(pageFromPath(href));
@@ -93,6 +103,8 @@ export function App() {
   useEffect(() => {
     const handlePopState = () => {
       if (navigationTimer.current) clearTimeout(navigationTimer.current);
+      if (revealTimer.current) clearTimeout(revealTimer.current);
+      setIsPageCovered(false);
       setNavigation(null);
       setPage(pageFromPath(window.location.pathname));
       const path = window.location.pathname.replace(/\/+$/, '');
@@ -106,11 +118,14 @@ export function App() {
 
   const handleNavigationTransitionComplete = useCallback(() => {
     if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    if (revealTimer.current) clearTimeout(revealTimer.current);
+    setIsPageCovered(false);
     setNavigation(null);
   }, []);
 
   useEffect(() => () => {
     if (navigationTimer.current) clearTimeout(navigationTimer.current);
+    if (revealTimer.current) clearTimeout(revealTimer.current);
   }, []);
 
   useEffect(() => {
@@ -119,6 +134,8 @@ export function App() {
     const finishNavigationWhenVisible = () => {
       if (document.visibilityState !== 'visible') return;
       if (navigationTimer.current) clearTimeout(navigationTimer.current);
+      if (revealTimer.current) clearTimeout(revealTimer.current);
+      setIsPageCovered(false);
       setNavigation(null);
     };
 
@@ -155,7 +172,7 @@ export function App() {
       <FloatingHamburger
         isOpen={isMenuOpen}
         onToggle={() => setIsMenuOpen((v) => !v)}
-        isLoading={isLoading}
+        isLoading={isLoading || Boolean(navigation)}
       />
 
       {/* side navigation overlay */}
@@ -168,16 +185,20 @@ export function App() {
       {/* main content smooth reveal */}
       <motion.div
         className="relative z-0 min-h-screen flex flex-col justify-between"
-        animate={isLoading ? { y: '100vh', opacity: 0 } : { y: '0vh', opacity: 1 }}
+        animate={
+          isLoading || isPageCovered
+            ? { y: isLoading ? '100vh' : '40px', opacity: 0 }
+            : { y: '0vh', opacity: 1 }
+        }
         initial={{ y: '100vh', opacity: 0 }}
         style={{
-          transform: isLoading ? undefined : 'none',
-          visibility: isLoading ? 'hidden' : 'visible',
+          transform: isLoading || isPageCovered ? undefined : 'none',
+          visibility: isLoading || isPageCovered ? 'hidden' : 'visible',
         }}
         transition={{
           duration: 0.8,
           ease: [0.76, 0, 0.24, 1],
-          delay: isLoading ? 0 : 0.2,
+          delay: isLoading || isPageCovered ? 0 : 0.2,
         }}
       >
         <Navbar

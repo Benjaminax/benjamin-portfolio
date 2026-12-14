@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
 export const NAVIGATION_COVER_DURATION = 1250;
-const NAVIGATION_HOLD_DURATION = 550;
+export const NAVIGATION_HOLD_DURATION = 550;
 const NAVIGATION_EXIT_DURATION = 1150;
 export const NAVIGATION_TRANSITION_DURATION =
   NAVIGATION_COVER_DURATION + NAVIGATION_HOLD_DURATION + NAVIGATION_EXIT_DURATION;
