@@ -156,15 +156,15 @@ export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
           initial={{ y: 50, opacity: 0 }}
           animate={isSplashDone ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
           transition={{ duration: 0.85, ease: heroEase, delay: 0.5 }}
-          className="rounded-r-full bg-[#1c1d20] flex items-center pl-5 pr-3 py-3 gap-3 shadow-2xl md:pl-5 md:pr-2.5 md:gap-3 lg:pl-6 lg:pr-3.5 lg:gap-4 lg:py-3.5"
+          className="rounded-r-full bg-[#1c1d20] flex items-center pl-5 pr-3 py-3 gap-3 shadow-2xl md:pl-6 md:pr-3 md:gap-4 lg:pl-12 lg:pr-4 lg:gap-8 lg:py-4 xl:pl-14 xl:pr-5 xl:gap-10"
         >
-          <div className="flex flex-col text-white"
-            style={{ fontFamily: "'Neue Montreal', 'Helvetica Neue', sans-serif", fontSize: '16px', fontWeight: 450, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
+          <div className="flex flex-col text-white text-base lg:text-lg xl:text-[20px]"
+            style={{ fontFamily: "'Neue Montreal', 'Helvetica Neue', sans-serif", fontWeight: 450, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
             <span>Located</span><span>in Accra,</span><span>Ghana</span>
           </div>
           <motion.div animate={{ x: [-4, 4, -4], y: [-4, 4, -4] }}
             transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-14 h-14 rounded-full bg-[#999d9e] flex items-center justify-center shrink-0 shadow-inner md:w-16 md:h-16 lg:w-20 lg:h-20">
+            className="w-14 h-14 rounded-full bg-[#999d9e] flex items-center justify-center shrink-0 shadow-inner md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-[88px] xl:h-[88px]">
             <Globe3D size={48} color="#ffffff" speed={0.016} />
           </motion.div>
         </motion.div>
