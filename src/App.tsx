@@ -168,9 +168,12 @@ export function App() {
       {/* main content smooth reveal */}
       <motion.div
         className="relative z-0 min-h-screen flex flex-col justify-between"
-        animate={isLoading ? { y: '100vh' } : { y: '0vh' }}
-        initial={{ y: '100vh' }}
-        style={{ transform: isLoading ? undefined : 'none' }}
+        animate={isLoading ? { y: '100vh', opacity: 0 } : { y: '0vh', opacity: 1 }}
+        initial={{ y: '100vh', opacity: 0 }}
+        style={{
+          transform: isLoading ? undefined : 'none',
+          visibility: isLoading ? 'hidden' : 'visible',
+        }}
         transition={{
           duration: 0.8,
           ease: [0.76, 0, 0.24, 1],
@@ -186,7 +189,7 @@ export function App() {
 
         {page === 'home' ? (
           <main className="flex-grow relative z-10">
-            <Hero />
+            <Hero isSplashDone={!isLoading} />
             <div className="text-[#1c1d20] relative z-10">
               <div className="bg-white">
                 <About />

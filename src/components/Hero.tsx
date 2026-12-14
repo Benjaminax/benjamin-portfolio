@@ -4,12 +4,15 @@ import { motion } from 'framer-motion';
 import { Globe3D } from './Globe3D';
 
 interface HeroProps {
+  isSplashDone?: boolean;
   onReplayIntro?: () => void;
   onToggleMenu?: () => void;
   isMenuOpen?: boolean;
 }
 
-export const Hero: React.FC<HeroProps> = () => {
+const heroEase = [0.76, 0, 0.24, 1] as const;
+
+export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
   const textsRef = useRef<(HTMLParagraphElement | null)[]>([]);
   const sliderContainerRef = useRef<HTMLDivElement>(null);
 
@@ -94,8 +97,9 @@ export const Hero: React.FC<HeroProps> = () => {
       {/* ── Clock — large desktop only ───────────────────────────── */}
       <div className="hidden xl:block absolute left-14 top-32 z-30 pointer-events-auto">
         <motion.div
-          initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={isSplashDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.7, ease: heroEase, delay: 0.75 }}
           className="flex items-center gap-3.5 px-5 py-2.5 rounded-full
                      bg-[#1c1d20]/90 backdrop-blur-md border border-white/20 text-white shadow-2xl"
         >
@@ -114,7 +118,12 @@ export const Hero: React.FC<HeroProps> = () => {
 
       {/* ── Location badge — tablet & desktop ──────────────────── */}
       <div className="hidden md:block absolute left-0 top-[52%] -translate-y-1/2 z-30 pointer-events-auto lg:top-1/2">
-        <div className="rounded-r-full bg-[#1c1d20] flex items-center pl-5 pr-3 py-3 gap-3 shadow-2xl md:pl-5 md:pr-2.5 md:gap-3 lg:pl-6 lg:pr-3.5 lg:gap-4 lg:py-3.5">
+        <motion.div
+          initial={{ y: 50, opacity: 0 }}
+          animate={isSplashDone ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
+          transition={{ duration: 0.85, ease: heroEase, delay: 0.5 }}
+          className="rounded-r-full bg-[#1c1d20] flex items-center pl-5 pr-3 py-3 gap-3 shadow-2xl md:pl-5 md:pr-2.5 md:gap-3 lg:pl-6 lg:pr-3.5 lg:gap-4 lg:py-3.5"
+        >
           <div className="flex flex-col text-white"
             style={{ fontFamily: "'Neue Montreal', 'Helvetica Neue', sans-serif", fontSize: '16px', fontWeight: 450, lineHeight: 1.2, letterSpacing: '-0.02em' }}>
             <span>Located</span><span>in Accra,</span><span>Ghana</span>
@@ -124,26 +133,37 @@ export const Hero: React.FC<HeroProps> = () => {
             className="w-14 h-14 rounded-full bg-[#999d9e] flex items-center justify-center shrink-0 shadow-inner md:w-16 md:h-16 lg:w-20 lg:h-20">
             <Globe3D size={48} color="#ffffff" speed={0.016} />
           </motion.div>
-        </div>
+        </motion.div>
       </div>
 
       {/* ── Job title — tablet & desktop right-aligned ─────────── */}
       <div className="hidden md:block absolute right-4 top-[52%] -translate-y-1/2 z-30 text-white md:right-6 lg:right-[10%] xl:right-[14%] lg:top-1/2">
-        <div className="mb-3 lg:mb-6">
-          <svg className="w-7 h-7 lg:w-11 lg:h-11" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="7" y1="7" x2="17" y2="17" /><polyline points="17 7 17 17 7 17" />
-          </svg>
-        </div>
-        <div className="text-lg md:text-2xl lg:text-3xl xl:text-[38px] font-normal leading-[1.2] tracking-tight"
-          style={{ fontFamily: "'Neue Montreal', 'Helvetica Neue', Helvetica, sans-serif" }}>
-          <p className="m-0">Software Engineer</p>
-          <p className="m-0">&amp; Systems Developer</p>
-        </div>
+        <motion.div
+          initial={{ y: 60, opacity: 0 }}
+          animate={isSplashDone ? { y: 0, opacity: 1 } : { y: 60, opacity: 0 }}
+          transition={{ duration: 0.85, ease: heroEase, delay: 0.65 }}
+        >
+          <div className="mb-3 lg:mb-6">
+            <svg className="w-7 h-7 lg:w-11 lg:h-11" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="7" y1="7" x2="17" y2="17" /><polyline points="17 7 17 17 7 17" />
+            </svg>
+          </div>
+          <div className="text-lg md:text-2xl lg:text-3xl xl:text-[38px] font-normal leading-[1.2] tracking-tight"
+            style={{ fontFamily: "'Neue Montreal', 'Helvetica Neue', Helvetica, sans-serif" }}>
+            <p className="m-0">Software Engineer</p>
+            <p className="m-0">&amp; Systems Developer</p>
+          </div>
+        </motion.div>
       </div>
 
       {/* ── Mobile bottom elements — exactly matching Dennis Snellenberg layout ── */}
-      <div className="md:hidden absolute bottom-10 left-5 sm:left-7 z-30 text-white flex flex-col items-start">
+      <motion.div
+        initial={{ y: 60, opacity: 0 }}
+        animate={isSplashDone ? { y: 0, opacity: 1 } : { y: 60, opacity: 0 }}
+        transition={{ duration: 0.85, ease: heroEase, delay: 0.65 }}
+        className="md:hidden absolute bottom-10 left-5 sm:left-7 z-30 text-white flex flex-col items-start"
+      >
         <div className="mb-4">
           <svg className="w-8 h-8" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -155,16 +175,24 @@ export const Hero: React.FC<HeroProps> = () => {
           <p className="m-0">Software Engineer</p>
           <p className="m-0">&amp; Systems Developer</p>
         </div>
-      </div>
+      </motion.div>
 
       {/* Mobile bottom-right rotating wireframe Globe */}
-      <div className="md:hidden absolute bottom-9 right-4 z-30 pointer-events-auto">
+      <motion.div
+        initial={{ y: 50, opacity: 0 }}
+        animate={isSplashDone ? { y: 0, opacity: 1 } : { y: 50, opacity: 0 }}
+        transition={{ duration: 0.85, ease: heroEase, delay: 0.5 }}
+        className="md:hidden absolute bottom-9 right-4 z-30 pointer-events-auto"
+      >
         <Globe3D size={54} color="#ffffff" speed={0.016} />
-      </div>
+      </motion.div>
 
       {/* ── Marquee ────────────────────────────────────────────── */}
-      <div
+      <motion.div
         ref={sliderContainerRef}
+        initial={{ y: 80, opacity: 0 }}
+        animate={isSplashDone ? { y: 0, opacity: 1 } : { y: 80, opacity: 0 }}
+        transition={{ duration: 0.9, ease: heroEase, delay: 0.35 }}
         className="absolute bottom-[18%] sm:bottom-[14%] md:bottom-[12%] lg:bottom-8 left-0 w-full
                    overflow-hidden pointer-events-none z-20 whitespace-nowrap py-2 md:py-4"
       >
@@ -178,7 +206,7 @@ export const Hero: React.FC<HeroProps> = () => {
             </p>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       <div className="h-4" />
       </div>
