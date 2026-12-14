@@ -66,13 +66,12 @@ export function App() {
     setIsMenuOpen(false);
     if (navigationTimer.current) clearTimeout(navigationTimer.current);
     if (revealTimer.current) clearTimeout(revealTimer.current);
-    setIsPageCovered(false);
+    setIsPageCovered(true);
 
     navigationKey.current += 1;
     setNavigation({ key: navigationKey.current, label });
 
     navigationTimer.current = setTimeout(() => {
-      setIsPageCovered(true);
       revealTimer.current = setTimeout(() => {
         setIsPageCovered(false);
       }, NAVIGATION_HOLD_DURATION);
