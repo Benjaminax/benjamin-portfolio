@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const EDGE_HEIGHT = 200;
 const REVEAL_DISTANCE = 360;
@@ -19,7 +19,6 @@ export const ScrollCurveDivider: React.FC<ScrollCurveDividerProps> = ({
   const svgRef = useRef<SVGSVGElement>(null);
   const fillPathRef = useRef<SVGPathElement>(null);
   const edgePathRef = useRef<SVGPathElement>(null);
-  const filterId = useId();
 
   useEffect(() => {
     const transition = transitionRef.current;
@@ -93,17 +92,6 @@ export const ScrollCurveDivider: React.FC<ScrollCurveDividerProps> = ({
         viewBox="0 -360 1600 560"
         preserveAspectRatio="none"
       >
-        <defs>
-          <filter id={filterId} x="-10%" y="-100%" width="120%" height="400%" colorInterpolationFilters="sRGB">
-            <feDropShadow
-              dx="0"
-              dy="22"
-              stdDeviation="18"
-              floodColor={sameDarkFill ? '#ffffff' : '#000000'}
-              floodOpacity={sameDarkFill ? '0.2' : '0.45'}
-            />
-          </filter>
-        </defs>
         <path ref={fillPathRef} fill={fromColor} d="M0 -360 H1600 V0 Q800 120 0 0 Z" />
         <path
           ref={edgePathRef}
@@ -112,7 +100,6 @@ export const ScrollCurveDivider: React.FC<ScrollCurveDividerProps> = ({
           stroke={sameDarkFill ? '#ffffff' : fromColor}
           strokeOpacity={sameDarkFill ? '0.12' : '1'}
           strokeWidth="4"
-          filter={`url(#${filterId})`}
         />
       </svg>
     </div>

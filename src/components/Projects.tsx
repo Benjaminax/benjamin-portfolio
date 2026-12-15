@@ -184,24 +184,6 @@ export const Projects: React.FC<ProjectsProps> = ({
           viewBox="0 -360 1600 560"
           preserveAspectRatio="none"
         >
-          <defs>
-            <filter
-              id="projects-curve-shadow"
-              x="-10%"
-              y="-100%"
-              width="120%"
-              height="400%"
-              colorInterpolationFilters="sRGB"
-            >
-              <feDropShadow
-                dx="0"
-                dy="24"
-                stdDeviation="22"
-                floodColor="#000000"
-                floodOpacity="0.9"
-              />
-            </filter>
-          </defs>
           <path
             ref={edgePathRef}
             fill="#ffffff"
@@ -212,7 +194,6 @@ export const Projects: React.FC<ProjectsProps> = ({
             fill="none"
             stroke="#ffffff"
             strokeWidth="4"
-            filter="url(#projects-curve-shadow)"
             d="M0 0 Q800 120 1600 0"
           />
         </svg>
