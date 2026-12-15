@@ -151,6 +151,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         <NavItem href="/work" label="Work" style={navFont} onNavigate={onNavigate} isActive={activeHref === '/work'} light={light} />
         <NavItem href="/about" label="About" style={navFont} onNavigate={onNavigate} isActive={activeHref === '/about'} light={light} />
         <NavItem href="/experience" label="Experience" style={navFont} onNavigate={onNavigate} isActive={activeHref === '/experience'} light={light} />
+        <NavItem href="/artworks" label="Artworks" style={navFont} onNavigate={onNavigate} isActive={activeHref === '/artworks'} light={light} />
+        <NavItem href="/cinematic" label="Cinematic" style={navFont} onNavigate={onNavigate} isActive={activeHref === '/cinematic'} light={light} />
       </nav>
 
       {/* Mobile Menu button — "• Menu" */}

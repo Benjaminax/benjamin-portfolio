@@ -25,6 +25,8 @@ const pageFromPath = (pathname: string): SitePage => {
   }
   if (path === '/about') return 'about';
   if (path === '/experience') return 'experience';
+  if (path === '/artworks') return 'artworks';
+  if (path === '/cinematic') return 'cinematic';
   if (path === '/contact') return 'contact';
   return 'home';
 };
@@ -33,6 +35,8 @@ const PAGE_SPLASH_LABELS: Record<Exclude<SitePage, 'home' | 'project'>, string> 
   work: 'Work',
   about: 'About',
   experience: 'Experience',
+  artworks: 'Artworks',
+  cinematic: 'Cinematic',
   contact: 'Contact',
 };
 
@@ -229,7 +233,7 @@ export function App() {
           onToggleMenu={() => setIsMenuOpen((v) => !v)}
           onNavigate={handleNavigate}
           activeHref={page === 'home' ? undefined : page === 'project' ? '/work' : `/${page}`}
-          light={page === 'work' || page === 'about' || page === 'project'}
+          light={page === 'work' || page === 'about' || page === 'project' || page === 'artworks'}
         />
 
         {page === 'home' ? (

@@ -13,6 +13,8 @@ const NAV_LINKS = [
   { label: 'Work',       href: '/work'       },
   { label: 'About',      href: '/about'      },
   { label: 'Experience', href: '/experience' },
+  { label: 'Artworks',   href: '/artworks'   },
+  { label: 'Cinematic',  href: '/cinematic'  },
 ];
 
 const FONT: React.CSSProperties = {

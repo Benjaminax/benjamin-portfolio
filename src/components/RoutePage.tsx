@@ -5,10 +5,12 @@ import { WorkIndexPage } from './WorkIndexPage';
 import { AboutRoutePage } from './AboutRoutePage';
 import { ScrollCurveDivider } from './ScrollCurveDivider';
 import { ProjectDetailPage } from './ProjectDetailPage';
+import { ArtworksPage } from './ArtworksPage';
+import { CinematicPage } from './CinematicPage';
 import experienceImage from './assets/exprerince .jpg';
 
 type StandardRoutePage = 'work' | 'about' | 'experience' | 'contact';
-export type SitePage = 'home' | StandardRoutePage | 'project';
+export type SitePage = 'home' | StandardRoutePage | 'artworks' | 'cinematic' | 'project';
 
 interface RoutePageProps {
   page: Exclude<SitePage, 'home'>;
@@ -148,6 +150,44 @@ export const RoutePage: React.FC<RoutePageProps> = ({
   }
 
   if (page === 'about') return <AboutRoutePage />;
+
+  if (page === 'artworks') {
+    return (
+      <>
+        <ArtworksPage />
+        <div data-scroll-curve-container className="relative z-0">
+          <ScrollCurveDivider fromColor="#ffffff" toColor="#141516" />
+          <div
+            className="relative z-0 -mt-[360px] bg-[#141516]"
+            style={{ transform: 'translateY(var(--scroll-curve-reveal, 0px))' }}
+          >
+            <div className="mx-auto w-full max-w-7xl">
+              <Footer animateHeadingOnScroll />
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (page === 'cinematic') {
+    return (
+      <>
+        <CinematicPage />
+        <div data-scroll-curve-container className="relative z-0">
+          <ScrollCurveDivider fromColor="#141516" toColor="#ffffff" />
+          <div
+            className="relative z-0 -mt-[360px] bg-white"
+            style={{ transform: 'translateY(var(--scroll-curve-reveal, 0px))' }}
+          >
+            <div className="mx-auto w-full max-w-7xl">
+              <Footer animateHeadingOnScroll theme="light" />
+            </div>
+          </div>
+        </div>
+      </>
+    );
+  }
 
   if (page === 'work') {
     return (
