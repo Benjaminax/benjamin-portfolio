@@ -114,7 +114,7 @@ export const Hero: React.FC<HeroProps> = ({ isSplashDone = true }) => {
         initial={{ y: 40, opacity: 0 }}
         animate={isSplashDone ? { y: 0, opacity: 1 } : { y: 40, opacity: 0 }}
         transition={{ duration: 0.9, ease: heroEase, delay: 0.2 }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[90%] sm:h-[92%] md:h-[94%] items-end justify-center"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex h-[90svh] md:h-[94vh] items-end justify-center"
         aria-hidden="true"
       >
         <img
