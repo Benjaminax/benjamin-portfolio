@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Maximize2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { Download, Maximize2, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import cinematicReel from './assets/cinematic/cinematic-reel.mp4';
 
 const displayFont: React.CSSProperties = {
@@ -37,13 +37,42 @@ export const CinematicPage: React.FC = () => {
     setIsMuted(video.muted);
   };
 
-  const enterFullscreen = () => {
-    const target = frameRef.current ?? videoRef.current;
-    if (!target) return;
-    if (document.fullscreenElement) {
-      void document.exitFullscreen();
-    } else {
-      void target.requestFullscreen?.();
+  const enterFullscreen = async () => {
+    const video = videoRef.current as
+      | (HTMLVideoElement & {
+          webkitEnterFullscreen?: () => void;
+          webkitRequestFullscreen?: () => Promise<void> | void;
+        })
+      | null;
+    const frame = frameRef.current as
+      | (HTMLDivElement & {
+          webkitRequestFullscreen?: () => Promise<void> | void;
+        })
+      | null;
+
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      if (frame?.requestFullscreen) {
+        await frame.requestFullscreen();
+        return;
+      }
+      if (frame?.webkitRequestFullscreen) {
+        await frame.webkitRequestFullscreen();
+        return;
+      }
+    } catch {
+      // Fall back to native mobile video fullscreen
+    }
+
+    if (video?.webkitEnterFullscreen) {
+      video.webkitEnterFullscreen();
+    } else if (video?.requestFullscreen) {
+      void video.requestFullscreen().catch(() => {});
+    } else if (video?.webkitRequestFullscreen) {
+      void video.webkitRequestFullscreen();
     }
   };
 
@@ -80,8 +109,8 @@ export const CinematicPage: React.FC = () => {
           className="mb-6 flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[0.2em] text-gray-400"
           style={bodyFont}
         >
-          <span>Reel 01 · Featured Cut</span>
-          <span>24fps · Digital Cinema</span>
+          <span>Reel 01 · Beyond</span>
+          <span>Shot in Antigua and Barbuda</span>
         </div>
 
         <motion.div
@@ -130,30 +159,42 @@ export const CinematicPage: React.FC = () => {
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={enterFullscreen}
-              aria-label="Toggle fullscreen"
-              style={bodyFont}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs text-white/85 transition-colors hover:border-white/50 hover:text-white cursor-pointer"
-            >
-              <Maximize2 className="h-3.5 w-3.5" />
-              <span>Fullscreen</span>
-            </button>
+            <div className="flex items-center gap-3">
+              <a
+                href={cinematicReel}
+                download="Beyond_Antigua_and_Barbuda.mp4"
+                aria-label="Download video"
+                style={bodyFont}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs text-white/85 transition-colors hover:border-white/50 hover:text-white cursor-pointer"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Download</span>
+              </a>
+              <button
+                type="button"
+                onClick={enterFullscreen}
+                aria-label="Toggle fullscreen"
+                style={bodyFont}
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-xs text-white/85 transition-colors hover:border-white/50 hover:text-white cursor-pointer"
+              >
+                <Maximize2 className="h-3.5 w-3.5" />
+                <span>Fullscreen</span>
+              </button>
+            </div>
           </div>
         </motion.div>
 
         <div className="mt-8 grid gap-6 border-t border-white/10 pt-8 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div>
             <p className="text-xs uppercase tracking-[0.2em] text-gray-400" style={bodyFont}>
-              Director&apos;s Note
+              Antigua and Barbuda
             </p>
             <h2 className="mt-2 text-2xl sm:text-3xl font-normal tracking-tight text-white" style={displayFont}>
-              Framing rhythm, light &amp; contrast.
+              Beyond.
             </h2>
           </div>
           <p className="text-sm sm:text-base leading-relaxed text-white/65" style={bodyFont}>
-            An extension of the visual studies in the Artworks gallery — exploring composition, mood, and cinematic timing in motion.
+            Shot on location in Antigua and Barbuda — exploring atmosphere, light, and visual storytelling in motion.
           </p>
         </div>
       </section>
